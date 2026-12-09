@@ -1,10 +1,8 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: ["github>shunichironomura/renovate-config"],
-  packageRules: [
-    {
-      matchManagers: ["gomod"],
-      postUpdateOptions: ["gomodTidy"],
-    },
-  ],
+  // Top level, not a gomod packageRule: in a grouped branch whose first
+  // upgrade isn't a Go module (e.g. setup-go + sqlite), the rule-scoped
+  // option was dropped and go.sum was left untidy (PR #128).
+  postUpdateOptions: ["gomodTidy"],
 }
